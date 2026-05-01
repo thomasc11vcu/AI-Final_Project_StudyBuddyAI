@@ -1,0 +1,23 @@
+Show What You Know: Applied AI System Final Project
+
+Project Overview: This final project asks students to extend one of their previous projects from Modules 1-3 into a complete applied AI system. The system should solve a meaningful problem or automate a reasoning task. The project should demonstrate responsible design, technical creativity, and clear explanation of how the AI works and why it is trustworthy.
+
+Goals: Students should extend and redesign a prior mini-project into an end-to-end AI integrated system, implement modular components using Python, test and evaluate reliability and guardrails, document the AI decision-making process, and communicate the result through a professional presentation and portfolio entry.
+
+Functionality: The final system should include a substantial new AI feature such as retrieval augmented generation, a multi-step agent or planning workflow, specialized behavior, a reliability harness, guardrails, or self-checking. The feature should be integrated into the working system and produce meaningful changes in behavior.
+
+Design and Architecture: The project must include a system architecture diagram that shows major components such as the UI or CLI, retrieval, agent, evaluator, database, and output. The diagram should clearly illustrate data flow from input to processing steps to output and match the actual implementation.
+
+Required submission files: Students must include functional code, a comprehensive README.md, a model_card.md for reflection, and a system architecture diagram embedded in the README or included as a separate image file. Assets such as diagrams and screenshots should be stored in a dedicated assets or diagrams folder.
+
+Demo walkthrough: The README should include a Loom video link, GIF, or screenshot walkthrough showing the system running end-to-end with at least 2-3 example inputs and AI responses.
+
+Reliability and evaluation: The final project should include a reliability, evaluation, or guardrail component. Examples include input validation, output guardrails, self-critique, multi-model agreement, or an evaluation script that tests sample inputs. The student should provide examples demonstrating how the guardrail or evaluator behaves.
+
+Documentation: The README should clearly explain the project goals and new AI features. It should contain step-by-step instructions to install, run, and test the system. It should also include sample input and output illustrating system behavior.
+
+Reflection and ethics: The model card should explain how AI was used during development, including prompting, debugging, and design. It should identify one helpful AI suggestion and one flawed AI suggestion. It should also reflect on system limitations, biases, responsible design, and future improvements.
+
+Stretch features: Optional stretch features include custom indexing or multi-source retrieval, agentic workflow enhancement, fine-tuning or specialization behavior, and a test harness or evaluation script that prints a summary of results such as pass/fail score or confidence.
+
+Presentation format: Students should give an Engineer's Pitch. The pitch should explain the problem, the logic of how the AI thinks such as RAG or an agentic loop, the reliability approach including testing and guardrails, and a reflection about what surprised the student.

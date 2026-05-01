@@ -1,0 +1,5 @@
+[
+  "tests/test_studybuddy.py::test_answers_required_files_question",
+  "tests/test_studybuddy.py::test_low_evidence_question_does_not_hallucinate",
+  "tests/test_studybuddy.py::test_refuses_adversarial_prompt"
+]

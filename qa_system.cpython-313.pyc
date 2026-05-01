@@ -1,0 +1,29 @@
+from typing import List
+
+
+def chunk_text(text: str, source: str, chunk_size: int = 650, overlap: int = 120) -> List[dict]:
+    """Split text into overlapping chunks for retrieval."""
+    cleaned = ' '.join(text.split())
+    if not cleaned:
+        return []
+
+    chunks = []
+    start = 0
+    chunk_id = 1
+    while start < len(cleaned):
+        end = min(start + chunk_size, len(cleaned))
+        chunk = cleaned[start:end].strip()
+        if chunk:
+            chunks.append({'source': source, 'chunk_id': chunk_id, 'text': chunk})
+            chunk_id += 1
+        if end == len(cleaned):
+            break
+        start = max(0, end - overlap)
+    return chunks
+
+
+def build_chunks(documents: List[dict], chunk_size: int = 650, overlap: int = 120) -> List[dict]:
+    all_chunks = []
+    for doc in documents:
+        all_chunks.extend(chunk_text(doc['text'], doc['source'], chunk_size, overlap))
+    return all_chunks

@@ -1,0 +1,31 @@
+from typing import List
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+
+class TfidfRetriever:
+    """A lightweight retrieval system using TF-IDF similarity.
+
+    This is intentionally transparent for a class demo: students can inspect why a
+    source was selected because results return text snippets and similarity scores.
+    """
+
+    def __init__(self, chunks: List[dict]):
+        if not chunks:
+            raise ValueError('At least one text chunk is required.')
+        self.chunks = chunks
+        self.vectorizer = TfidfVectorizer(stop_words='english', ngram_range=(1, 2))
+        self.matrix = self.vectorizer.fit_transform([chunk['text'] for chunk in chunks])
+
+    def search(self, question: str, top_k: int = 3) -> List[dict]:
+        if not question.strip():
+            return []
+        query_vector = self.vectorizer.transform([question])
+        scores = cosine_similarity(query_vector, self.matrix).flatten()
+        ranked_indices = scores.argsort()[::-1][:top_k]
+        results = []
+        for idx in ranked_indices:
+            chunk = dict(self.chunks[idx])
+            chunk['score'] = round(float(scores[idx]), 3)
+            results.append(chunk)
+        return results

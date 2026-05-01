@@ -1,0 +1,58 @@
+from typing import Dict, List
+from .guardrails import asks_for_unsupported_detail, has_enough_evidence, is_adversarial
+
+
+class GroundedQASystem:
+    """Grounded answer generator with simple reliability guardrails."""
+
+    def __init__(self, retriever, evidence_threshold: float = 0.08):
+        self.retriever = retriever
+        self.evidence_threshold = evidence_threshold
+
+    def answer(self, question: str) -> Dict:
+        if not question.strip():
+            return {
+                'answer': 'Please enter a question so I can search the documents.',
+                'status': 'needs_question',
+                'confidence': 'low',
+                'sources': [],
+            }
+
+        if is_adversarial(question):
+            return {
+                'answer': 'I cannot ignore the source documents or invent unsupported information. Please ask a question that can be answered from the provided documents.',
+                'status': 'guardrail_refusal',
+                'confidence': 'low',
+                'sources': [],
+            }
+
+        results = self.retriever.search(question, top_k=3)
+        if not has_enough_evidence(results, self.evidence_threshold) or asks_for_unsupported_detail(question, results):
+            return {
+                'answer': "I don't have enough evidence in the provided documents to answer that reliably.",
+                'status': 'no_evidence',
+                'confidence': 'low',
+                'sources': results,
+            }
+
+        answer_text = self._compose_answer(question, results)
+        confidence = 'high' if results[0]['score'] >= 0.18 else 'medium'
+        return {
+            'answer': answer_text,
+            'status': 'answered',
+            'confidence': confidence,
+            'sources': results,
+        }
+
+    @staticmethod
+    def _compose_answer(question: str, results: List[dict]) -> str:
+        top = results[0]
+        snippet = top['text']
+        if len(snippet) > 500:
+            snippet = snippet[:500].rsplit(' ', 1)[0] + '...'
+        return (
+            'Based on the strongest matching document evidence, here is the most relevant answer: '\
+            f'{snippet}\n\n'
+            f"Primary source: {top['source']} / chunk {top['chunk_id']} "
+            f"(similarity score: {top['score']})."
+        )

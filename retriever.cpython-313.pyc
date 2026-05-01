@@ -1,0 +1,21 @@
+from pathlib import Path
+from typing import Iterable, List
+
+SUPPORTED_EXTENSIONS = {'.txt', '.md'}
+
+
+def load_documents(paths: Iterable[str]) -> List[dict]:
+    """Load plain text/markdown documents from file paths.
+
+    Returns a list of dictionaries with filename and text. Unsupported files are skipped
+    instead of crashing so the app stays student-friendly during demos.
+    """
+    documents = []
+    for raw_path in paths:
+        path = Path(raw_path)
+        if not path.exists() or path.suffix.lower() not in SUPPORTED_EXTENSIONS:
+            continue
+        text = path.read_text(encoding='utf-8', errors='ignore').strip()
+        if text:
+            documents.append({'source': path.name, 'text': text})
+    return documents
